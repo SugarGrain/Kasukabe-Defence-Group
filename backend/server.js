@@ -4,6 +4,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const FoundItem = require("./models/FoundItem");
 const LostItem = require("./models/LostItem");
+const authRoutes = require("./routes/auth");
+const claimRoutes = require("./routes/claimRoutes");
 const path = require("path");
 
 require("dotenv").config({
@@ -20,6 +22,8 @@ const foundItemReports = [];
 
 // Allow the server to receive JSON data
 app.use(express.json());
+app.use("/api/auth", authRoutes);
+app.use("/api/claims", claimRoutes);
 
 // Test API endpoint
 app.get("/api/health", (req, res) => {
