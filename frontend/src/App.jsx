@@ -3,7 +3,6 @@ import "./App.css";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
-import ClaimPage from "./pages/ClaimPage.jsx";
 import SearchMatching from "./pages/SearchMatching.jsx";
 
 function App() {
@@ -12,7 +11,6 @@ function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/claims" element={<ClaimPage />} />
       <Route path="/search" element={<SearchMatching />} />
     </Routes>
   );

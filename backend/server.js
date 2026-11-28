@@ -12,8 +12,6 @@ require("dotenv").config({
 
 
 const { searchItems, suggestMatches } = require("./utils/searchMatching");
-const authRoutes = require("./routes/authRoutes");
-const claimRoutes = require("./routes/claimRoutes");
 
 const app = express();
 const PORT = 5000;
@@ -22,8 +20,6 @@ const foundItemReports = [];
 
 // Allow the server to receive JSON data
 app.use(express.json());
-app.use("/api/auth", authRoutes);
-app.use("/api/claims", claimRoutes);
 
 // Test API endpoint
 app.get("/api/health", (req, res) => {
