@@ -32,12 +32,12 @@ function Navbar() {
 
         <div className={"navbar-menu" + (open ? " is-open" : "")}>
           <div className="navbar-links">
-            <a href="#how-it-works" onClick={close}>
-              How it works
-            </a>
-            <a href="#features" onClick={close}>
-              Features
-            </a>
+            <Link to="/#how-it-works" onClick={close}>
+  How it works
+</Link>
+<Link to="/#features" onClick={close}>
+  Features
+</Link>
           </div>
 
           <div className="navbar-actions">
