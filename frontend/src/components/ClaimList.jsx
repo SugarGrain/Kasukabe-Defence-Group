@@ -6,7 +6,7 @@ export default function ClaimList({ claims, onStatusChange, onRecover, isAdmin }
 
   return (
     <div className="card">
-      <h2>All Claims</h2>
+      <h2>{isAdmin ? "All Claims" : "My Claims"}</h2>
       {claims.length === 0 && <p>No claims yet.</p>}
       {claims.map((c) => (
         <div key={c._id} className="claim-item">
@@ -67,7 +67,10 @@ export default function ClaimList({ claims, onStatusChange, onRecover, isAdmin }
           {c.status === "recovered" && (
             <>
               <p>Handover: {c.handoverNote}</p>
-              <p>Recovered on: {c.recoveredAt}</p>
+              <p>
+                Recovered on:{" "}
+                {c.recoveredAt ? new Date(c.recoveredAt).toLocaleDateString() : ""}
+              </p>
             </>
           )}
         </div>
