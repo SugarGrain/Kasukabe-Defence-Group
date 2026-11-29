@@ -4,6 +4,8 @@ import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import SearchMatching from "./pages/SearchMatching.jsx";
+import ClaimPage from "./pages/ClaimPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 function App() {
   return (
@@ -12,6 +14,14 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/search" element={<SearchMatching />} />
+      <Route
+        path="/claims"
+        element={
+          <ProtectedRoute>
+            <ClaimPage />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
