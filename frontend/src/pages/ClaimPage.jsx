@@ -1,34 +1,52 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext.jsx";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ClaimForm from "../components/ClaimForm";
 import ClaimList from "../components/ClaimList";
+import {
+  getMyClaims,
+  getAllClaims,
+  updateClaimStatus,
+  recoverClaim,
+} from "../claimApi";
 import "./ClaimPage.css";
 
 export default function ClaimPage() {
+  const { isAdmin } = useAuth();
   const [claims, setClaims] = useState([]);
-  const [role, setRole] = useState("user");
+  const [error, setError] = useState("");
 
-  const addClaim = (claim) => setClaims([claim, ...claims]);
+  const loadClaims = async () => {
+    try {
+      setError("");
+      setClaims(isAdmin ? await getAllClaims() : await getMyClaims());
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
-    const changeStatus = (id, status, adminMessage) =>
-    setClaims(
-      claims.map((c) => (c._id === id ? { ...c, status, adminMessage } : c))
-    );;
+  useEffect(() => {
+    loadClaims();
+  }, [isAdmin]);
 
-  const recoverItem = (id, handoverNote) =>
-    setClaims(
-      claims.map((c) =>
-        c._id === id
-          ? {
-              ...c,
-              status: "recovered",
-              handoverNote,
-              recoveredAt: new Date().toLocaleDateString(),
-            }
-          : c
-      )
-    );
+  const changeStatus = async (id, status, adminMessage) => {
+    try {
+      await updateClaimStatus(id, status, adminMessage);
+      await loadClaims();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const recoverItem = async (id, handoverNote) => {
+    try {
+      await recoverClaim(id, handoverNote);
+      await loadClaims();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <>
@@ -37,33 +55,20 @@ export default function ClaimPage() {
         <div className="container">
           <h1>Claim and Recovery</h1>
           <p className="claim-subtitle">
-            Submit a claim and track the recovery of your lost item.
+            {isAdmin
+              ? "Review claims, send a message to the claimant and mark items as recovered."
+              : "Submit a claim and track the recovery of your lost item."}
           </p>
 
-          <div className="claim-toggle">
-            <button
-              type="button"
-              className={`btn ${role === "user" ? "btn-primary" : "btn-outline"}`}
-              onClick={() => setRole("user")}
-            >
-              User view
-            </button>
-            <button
-              type="button"
-              className={`btn ${role === "admin" ? "btn-primary" : "btn-outline"}`}
-              onClick={() => setRole("admin")}
-            >
-              Admin view
-            </button>
-          </div>
+          {error && <p className="claim-error">{error}</p>}
 
-          {role === "user" && <ClaimForm onSubmit={addClaim} />}
+          {!isAdmin && <ClaimForm onCreated={loadClaims} />}
 
           <ClaimList
             claims={claims}
             onStatusChange={changeStatus}
             onRecover={recoverItem}
-            isAdmin={role === "admin"}
+            isAdmin={isAdmin}
           />
         </div>
       </main>

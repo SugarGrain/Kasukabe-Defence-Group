@@ -140,3 +140,7 @@
   font: inherit;
   resize: vertical;
 }
+.claim-page .claim-error {
+  color: #8a2f25;
+  margin: 0;
+}
