@@ -1,27 +1,36 @@
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext.jsx";
+import { createClaim } from "../claimApi";
 
-export default function ClaimForm({ onSubmit }) {
-  const [form, setForm] = useState({
-    itemName: "",
-    claimantName: "",
-    claimantEmail: "",
-    proofDescription: "",
-  });
+export default function ClaimForm({ onCreated }) {
+  const { user } = useAuth();
+  const [form, setForm] = useState({ itemName: "", proofDescription: "" });
   const [msg, setMsg] = useState("");
+  const [error, setError] = useState("");
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    onSubmit({ ...form, _id: Date.now().toString(), status: "pending" });
-    setMsg("Claim submitted. Please wait for the admin's message.");
-    setForm({ itemName: "", claimantName: "", claimantEmail: "", proofDescription: "" });
+    setMsg("");
+    setError("");
+    try {
+      await createClaim(form);
+      setMsg("Claim submitted. Please wait for the admin's message.");
+      setForm({ itemName: "", proofDescription: "" });
+      onCreated();
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="card claim-form">
       <h2>Claim an Item</h2>
+      <p>
+        Claiming as <b>{user.name}</b> ({user.email})
+      </p>
       <input
         name="itemName"
         placeholder="Item name (e.g. iPhone 18 Pro Max)"
@@ -29,8 +38,6 @@ export default function ClaimForm({ onSubmit }) {
         onChange={handleChange}
         required
       />
-      <input name="claimantName" placeholder="Your Name" value={form.claimantName} onChange={handleChange} required />
-      <input name="claimantEmail" type="email" placeholder="Your Email" value={form.claimantEmail} onChange={handleChange} required />
       <textarea
         name="proofDescription"
         placeholder="Describe proof of ownership: colour, where and when you lost it, any special mark. Do not write passwords here."
@@ -40,6 +47,7 @@ export default function ClaimForm({ onSubmit }) {
       />
       <button type="submit" className="btn btn-primary">Submit Claim</button>
       {msg && <p className="success-msg">{msg}</p>}
+      {error && <p className="claim-error">{error}</p>}
     </form>
   );
 }
