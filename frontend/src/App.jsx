@@ -6,23 +6,27 @@ import Register from "./pages/Register.jsx";
 import SearchMatching from "./pages/SearchMatching.jsx";
 import ClaimPage from "./pages/ClaimPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import ScrollToHash from "./components/ScrollToHash.jsx";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/search" element={<SearchMatching />} />
-      <Route
-        path="/claims"
-        element={
-          <ProtectedRoute>
-            <ClaimPage />
-          </ProtectedRoute>
-        }
-      />
-    </Routes>
+    <>
+      <ScrollToHash />
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/search" element={<SearchMatching />} />
+        <Route
+          path="/claims"
+          element={
+            <ProtectedRoute>
+              <ClaimPage />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+    </>
   );
 }
 
