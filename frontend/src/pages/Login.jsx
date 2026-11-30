@@ -32,7 +32,7 @@ function Login() {
   const location = useLocation();
 
   const justRegistered = location.state?.registered;
-  const redirectTo = location.state?.from || "/";
+  const redirectTo = location.state?.from || "/home";
 
   const handleChange = (event) => {
     const { name, value } = event.target;
