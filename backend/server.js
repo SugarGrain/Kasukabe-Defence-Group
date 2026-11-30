@@ -26,6 +26,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/claims", claimRoutes);
 
 // Test API endpoint
+
+// Test API endpoint
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
