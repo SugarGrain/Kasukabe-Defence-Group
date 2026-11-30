@@ -23,7 +23,7 @@ const actions = [
   {
     title: "Claim an item",
     text: "Claim an item that is yours and follow its status.",
-    to: null,
+    to: "/claims",
   },
 ];
 
