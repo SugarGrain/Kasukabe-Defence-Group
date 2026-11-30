@@ -16,7 +16,11 @@ function Navbar() {
   return (
     <header className="navbar">
       <nav className="navbar-inner container">
-        <Link to="/" className="navbar-brand" onClick={close}>
+        <Link
+          to={isLoggedIn ? "/home" : "/"}
+          className="navbar-brand"
+          onClick={close}
+        >
           Lost and Found
         </Link>
 
@@ -32,12 +36,28 @@ function Navbar() {
 
         <div className={"navbar-menu" + (open ? " is-open" : "")}>
           <div className="navbar-links">
-            <Link to="/#how-it-works" onClick={close}>
-  How it works
-</Link>
-<Link to="/#features" onClick={close}>
-  Features
-</Link>
+            {isLoggedIn ? (
+              <>
+                <Link to="/home" onClick={close}>
+                  Home
+                </Link>
+                <Link to="/search" onClick={close}>
+                  Search
+                </Link>
+                <Link to="/claims" onClick={close}>
+                  Claims
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link to="/#how-it-works" onClick={close}>
+                  How it works
+                </Link>
+                <Link to="/#features" onClick={close}>
+                  Features
+                </Link>
+              </>
+            )}
           </div>
 
           <div className="navbar-actions">
