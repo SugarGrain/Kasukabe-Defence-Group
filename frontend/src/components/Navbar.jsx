@@ -38,6 +38,10 @@ function Navbar() {
 <Link to="/#features" onClick={close}>
   Features
 </Link>
+
+<Link to="/search" onClick={close}>
+  Search and Matching
+</Link>
           </div>
 
           <div className="navbar-actions">
