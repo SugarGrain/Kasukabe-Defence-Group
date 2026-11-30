@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 import "./Hero.css";
 
 function Hero() {
+  const { isLoggedIn } = useAuth();
+
   return (
     <section className="hero">
       <div className="container hero-inner">
@@ -12,12 +15,20 @@ function Hero() {
             something you found, and get it back to the right person.
           </p>
           <div className="hero-actions">
-            <Link to="/register" className="btn btn-primary">
-              Create an account
-            </Link>
-            <Link to="/login" className="btn btn-outline">
-              Log in
-            </Link>
+            {isLoggedIn ? (
+              <Link to="/home" className="btn btn-primary">
+                Go to home
+              </Link>
+            ) : (
+              <>
+                <Link to="/register" className="btn btn-primary">
+                  Create an account
+                </Link>
+                <Link to="/login" className="btn btn-outline">
+                  Log in
+                </Link>
+              </>
+            )}
           </div>
         </div>
 
