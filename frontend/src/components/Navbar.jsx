@@ -53,7 +53,9 @@ function Navbar() {
               Report Found Item
             </Link>
 
-          
+            <Link to="/lost-item" onClick={close}>
+              Report Lost Item
+            </Link>
 
           </div>
 
