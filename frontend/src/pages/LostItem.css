@@ -1,0 +1,145 @@
+.lost-item-page {
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 35px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lost-item-page > p {
+  color: var(--text-muted);
+}
+
+.lost-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lost-item-form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lost-item-form label {
+  font-weight: 500;
+}
+
+.lost-item-form input,
+.lost-item-form select,
+.lost-item-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.lost-item-form input:focus,
+.lost-item-form select:focus,
+.lost-item-form textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.lost-item-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.lost-item-form button,
+.lost-items-heading button {
+  padding: 11px 18px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lost-item-form button {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lost-item-form button:disabled,
+.lost-items-heading button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.lost-item-message.is-error {
+  margin-top: 16px;
+  color: #9b3a2b;
+}
+
+.lost-item-message.is-success {
+  margin-top: 16px;
+  color: var(--accent);
+}
+
+.lost-items-list {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.lost-items-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.lost-items-heading h2 {
+  margin: 0;
+}
+
+.lost-items-heading button {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.lost-item-card {
+  margin-bottom: 16px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lost-item-card h3 {
+  margin-bottom: 12px;
+}
+
+.lost-item-card p {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.lost-item-card strong {
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .lost-item-page {
+    margin: 25px auto;
+    padding: 20px;
+  }
+
+  .lost-items-heading {
+    align-items: flex-start;
+  }
+
+  .lost-item-card {
+    padding: 16px;
+  }
+}
