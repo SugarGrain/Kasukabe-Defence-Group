@@ -53,6 +53,8 @@ function Navbar() {
               Report Found Item
             </Link>
 
+          
+
           </div>
 
           <div className="navbar-actions">
