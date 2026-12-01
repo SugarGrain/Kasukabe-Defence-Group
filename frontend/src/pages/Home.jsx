@@ -13,7 +13,7 @@ const actions = [
   {
     title: "Post a found item",
     text: "Share what you found so the owner can see it.",
-    to: null,
+    to: "/found-item",
   },
   {
     title: "Search items",
