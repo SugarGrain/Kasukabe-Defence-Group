@@ -6,6 +6,7 @@ const FoundItem = require("./models/FoundItem");
 const LostItem = require("./models/LostItem");
 const authRoutes = require("./routes/auth");
 const claimRoutes = require("./routes/claimRoutes");
+const { protect } = require("./middleware/auth");
 const path = require("path");
 
 require("dotenv").config({
@@ -99,7 +100,7 @@ app.get("/api/search", async (req, res) => {
 
 
 
-app.post("/api/found-items", async (req, res) => {
+app.post("/api/found-items", protect, async (req, res) => {
   const {
     itemName,
     category,
@@ -147,7 +148,8 @@ if (typeof color !== "string") {
       dateFound: parsedDate,
       description: description.trim(),
       color: color.trim(),
-      status: "Available"
+      status: "Available",
+      reportedBy: req.user.id
     });
 
     res.status(201).json({
@@ -182,6 +184,162 @@ app.get("/api/found-items", async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to retrieve found items."
+    });
+  }
+});
+
+// Get a single found item
+app.get("/api/found-items/:id", protect, async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid item ID"
+      });
+    }
+
+    const item = await FoundItem.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({
+        message: "Item not found"
+      });
+    }
+
+    res.json(item);
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to retrieve item"
+    });
+  }
+});
+
+
+// Update a found item
+app.put("/api/found-items/:id", protect, async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid item ID"
+      });
+    }
+
+    const item = await FoundItem.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({
+        message: "Item not found"
+      });
+    }
+
+    // Check item ownership
+    if (
+      String(item.reportedBy) !== req.user.id &&
+      req.user.role !== "admin"
+    ) {
+      return res.status(403).json({
+        message: "You cannot edit this item"
+      });
+    }
+
+    const {
+      itemName,
+      category,
+      color,
+      location,
+      dateFound,
+      description
+    } = req.body || {};
+
+    if (
+      [itemName, category, location, dateFound, description]
+        .some(value => typeof value !== "string" || !value.trim())
+    ) {
+      return res.status(400).json({
+        message: "Please fill in all required fields"
+      });
+    }
+
+    if (color !== undefined && typeof color !== "string") {
+      return res.status(400).json({
+        message: "Color must be text"
+      });
+    }
+
+    const parsedDate = new Date(dateFound);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return res.status(400).json({
+        message: "Invalid found date"
+      });
+    }
+
+    item.itemName = itemName.trim();
+    item.category = category.trim();
+    item.color = (color || "").trim();
+    item.location = location.trim();
+    item.dateFound = parsedDate;
+    item.description = description.trim();
+
+    await item.save();
+
+    res.json({
+      success: true,
+      message: "Found item updated successfully",
+      item: item
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to update found item"
+    });
+  }
+});
+
+
+// Delete a found item
+app.delete("/api/found-items/:id", protect, async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid item ID"
+      });
+    }
+
+    const item = await FoundItem.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({
+        message: "Item not found"
+      });
+    }
+
+    // Check item ownership
+    if (
+      String(item.reportedBy) !== req.user.id &&
+      req.user.role !== "admin"
+    ) {
+      return res.status(403).json({
+        message: "You cannot delete this item"
+      });
+    }
+
+    if (item.status !== "Available") {
+      return res.status(409).json({
+        message: "Only available items can be deleted"
+      });
+    }
+
+    await item.deleteOne();
+
+    res.json({
+      success: true,
+      message: "Found item deleted successfully"
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete found item"
     });
   }
 });

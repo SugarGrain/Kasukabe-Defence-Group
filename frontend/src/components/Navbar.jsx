@@ -6,6 +6,7 @@ import "./Navbar.css";
 function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, isLoggedIn, logout } = useAuth();
+
   const close = () => setOpen(false);
 
   const handleLogout = () => {
@@ -44,6 +45,9 @@ function Navbar() {
                 <Link to="/search" onClick={close}>
                   Search
                 </Link>
+                <Link to="/found-item" onClick={close}>
+                  Found Item
+                </Link>
                 <Link to="/claims" onClick={close}>
                   Claims
                 </Link>
@@ -64,6 +68,7 @@ function Navbar() {
             {isLoggedIn ? (
               <>
                 <span className="navbar-user">{user.name}</span>
+
                 <button
                   type="button"
                   className="btn btn-outline"
@@ -74,10 +79,19 @@ function Navbar() {
               </>
             ) : (
               <>
-                <Link to="/login" className="btn btn-outline" onClick={close}>
+                <Link
+                  to="/login"
+                  className="btn btn-outline"
+                  onClick={close}
+                >
                   Login
                 </Link>
-                <Link to="/register" className="btn btn-primary" onClick={close}>
+
+                <Link
+                  to="/register"
+                  className="btn btn-primary"
+                  onClick={close}
+                >
                   Register
                 </Link>
               </>
